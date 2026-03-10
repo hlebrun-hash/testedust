@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offres d'Emploi - LexRecruit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>LexRecruit</h1>
+                <p class="tagline">Expertise juridique premium</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="candidat.html">Espace Candidat</a></li>
+                <li><a href="client.html">Espace Cabinet</a></li>
+                <li><a href="offres.html" class="active">Offres</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="offres-section">
+        <div class="container">
+            <div class="offres-header">
+                <h2>Opportunités disponibles</h2>
+                <p>Découvrez les postes ouverts dans les meilleurs cabinets d'avocats</p>
+            </div>
+
+            <div id="loadingState" class="loading-state">
+                <div class="spinner"></div>
+                <p>Chargement des offres...</p>
+            </div>
+
+            <div id="errorState" class="error-state" style="display: none;">
+                <p>Une erreur est survenue lors du chargement des offres. Veuillez réessayer ultérieurement.</p>
+            </div>
+
+            <div id="emptyState" class="empty-state" style="display: none;">
+                <p>Aucune offre n'est disponible pour le moment.</p>
+                <a href="client.html" class="btn btn-secondary">Déposer une offre</a>
+            </div>
+
+            <div id="offresGrid" class="offres-grid" style="display: none;">
+                <!-- Les offres seront chargées dynamiquement ici -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LexRecruit</h3>
+                    <p>L'excellence au service du talent juridique</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="candidat.html">Déposer mon profil</a></li>
+                        <li><a href="client.html">Déposer une offre</a></li>
+                        <li><a href="offres.html">Consulter les offres</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="mentions-legales.html#rgpd">Politique RGPD</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LexRecruit - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="offres.js"></script>
+</body>
+
+</html>

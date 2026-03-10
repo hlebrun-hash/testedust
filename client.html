@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Cabinet - LexRecruit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>LexRecruit</h1>
+                <p class="tagline">Expertise juridique premium</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="candidat.html">Espace Candidat</a></li>
+                <li><a href="client.html" class="active">Espace Cabinet</a></li>
+                <li><a href="offres.html">Offres</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="form-section">
+        <div class="container">
+            <div class="form-header">
+                <h2>Déposez votre besoin de recrutement</h2>
+                <p>Trouvez le talent juridique qui fera la différence</p>
+            </div>
+
+            <form id="clientForm" class="form-card">
+                <div class="form-group">
+                    <label for="nomCabinet">Nom du cabinet <span class="required">*</span></label>
+                    <input type="text" id="nomCabinet" name="nomCabinet" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="poste">Poste à pourvoir <span class="required">*</span></label>
+                    <input type="text" id="poste" name="poste"
+                        placeholder="Ex: Collaborateur senior en droit des affaires" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialite">Spécialité juridique recherchée <span class="required">*</span></label>
+                    <select id="specialite" name="specialite" required>
+                        <option value="">-- Sélectionnez une spécialité --</option>
+                        <option value="Droit des affaires">Droit des affaires</option>
+                        <option value="Droit pénal">Droit pénal</option>
+                        <option value="Droit fiscal">Droit fiscal</option>
+                        <option value="Droit social">Droit social</option>
+                        <option value="Droit immobilier">Droit immobilier</option>
+                        <option value="Droit de la famille">Droit de la famille</option>
+                        <option value="Droit public">Droit public</option>
+                        <option value="Droit de la propriété intellectuelle">Droit de la propriété intellectuelle
+                        </option>
+                        <option value="Droit bancaire et financier">Droit bancaire et financier</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="localisation">Localisation <span class="required">*</span></label>
+                    <input type="text" id="localisation" name="localisation" placeholder="Ex: Paris 8ème" required>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rgpdConsent" name="rgpdConsent" required>
+                        <span>J'accepte que les informations de mon cabinet soient traitées par LexRecruit dans le cadre
+                            de ce recrutement, conformément à la <a href="mentions-legales.html#rgpd"
+                                target="_blank">politique de confidentialité</a>. <span class="required">*</span></span>
+                    </label>
+                </div>
+
+                <div id="formMessage" class="form-message" style="display: none;"></div>
+
+                <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                    Publier l'offre
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LexRecruit</h3>
+                    <p>L'excellence au service du talent juridique</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="candidat.html">Déposer mon profil</a></li>
+                        <li><a href="client.html">Déposer une offre</a></li>
+                        <li><a href="offres.html">Consulter les offres</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="mentions-legales.html#rgpd">Politique RGPD</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LexRecruit - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="client.js"></script>
+</body>
+
+</html>

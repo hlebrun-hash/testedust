@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Candidat - LexRecruit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>LexRecruit</h1>
+                <p class="tagline">Expertise juridique premium</p>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="candidat.html" class="active">Espace Candidat</a></li>
+                <li><a href="client.html">Espace Cabinet</a></li>
+                <li><a href="offres.html">Offres</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="form-section">
+        <div class="container">
+            <div class="form-header">
+                <h2>Déposez votre profil</h2>
+                <p>Rejoignez notre réseau d'avocats d'excellence</p>
+            </div>
+
+            <form id="candidatForm" class="form-card">
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="nom">Nom <span class="required">*</span></label>
+                        <input type="text" id="nom" name="nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prenom">Prénom <span class="required">*</span></label>
+                        <input type="text" id="prenom" name="prenom" required>
+                    </div>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="email">Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telephone">Téléphone <span class="required">*</span></label>
+                        <input type="tel" id="telephone" name="telephone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="specialite">Spécialité juridique <span class="required">*</span></label>
+                    <select id="specialite" name="specialite" required>
+                        <option value="">-- Sélectionnez une spécialité --</option>
+                        <option value="Droit des affaires">Droit des affaires</option>
+                        <option value="Droit pénal">Droit pénal</option>
+                        <option value="Droit fiscal">Droit fiscal</option>
+                        <option value="Droit social">Droit social</option>
+                        <option value="Droit immobilier">Droit immobilier</option>
+                        <option value="Droit de la famille">Droit de la famille</option>
+                        <option value="Droit public">Droit public</option>
+                        <option value="Droit de la propriété intellectuelle">Droit de la propriété intellectuelle
+                        </option>
+                        <option value="Droit bancaire et financier">Droit bancaire et financier</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Années d'expérience au barreau <span class="required">*</span></label>
+                    <input type="number" id="experience" name="experience" min="0" max="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="localisation">Localisation souhaitée <span class="required">*</span></label>
+                    <input type="text" id="localisation" name="localisation" placeholder="Ex: Paris, Lyon, Marseille..."
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="typePoste">Type de poste recherché <span class="required">*</span></label>
+                    <select id="typePoste" name="typePoste" required>
+                        <option value="">-- Sélectionnez un type de poste --</option>
+                        <option value="Associé">Associé</option>
+                        <option value="Collaborateur">Collaborateur</option>
+                        <option value="In-house / Juriste d'entreprise">In-house / Juriste d'entreprise</option>
+                        <option value="Counsel">Counsel</option>
+                        <option value="Of Counsel">Of Counsel</option>
+                        <option value="Stagiaire">Stagiaire</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="cv">CV (PDF uniquement, max 5 Mo) <span class="required">*</span></label>
+                    <input type="file" id="cv" name="cv" accept=".pdf" required>
+                    <small class="form-help">Formats acceptés : PDF • Taille maximale : 5 Mo</small>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="rgpdConsent" name="rgpdConsent" required>
+                        <span>J'accepte que mes données personnelles soient traitées par LexRecruit dans le cadre de ma
+                            recherche d'emploi, conformément à la <a href="mentions-legales.html#rgpd"
+                                target="_blank">politique de confidentialité</a>. <span class="required">*</span></span>
+                    </label>
+                </div>
+
+                <div id="formMessage" class="form-message" style="display: none;"></div>
+
+                <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+                    Envoyer mon profil
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LexRecruit</h3>
+                    <p>L'excellence au service du talent juridique</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="candidat.html">Déposer mon profil</a></li>
+                        <li><a href="client.html">Déposer une offre</a></li>
+                        <li><a href="offres.html">Consulter les offres</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="mentions-legales.html">Mentions légales</a></li>
+                        <li><a href="mentions-legales.html#rgpd">Politique RGPD</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LexRecruit - Tous droits réservés</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="candidat.js"></script>
+</body>
+
+</html>
